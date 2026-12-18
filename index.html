@@ -83,7 +83,7 @@
         </div>
         <div class="intro">
           <h2>Research interests</h2>
-          <p>I think there’s far too much redundancy in today’s AI models. I work on <strong style="white-space: nowrap">efficient AI</strong> to find out how much smaller and faster we can make them without sacrificing accuracy.</p>
+          <p>I think there’s far too much redundancy in today’s AI models. I work on <strong style="white-space: nowrap">efficient AI</strong> to find out how much smaller and faster we can make them.</p>
           <p>I study knowledge distillation, pruning, quantization, and speculative decoding. I’m also interested in <strong>hardware-aware AI training and inference</strong>, with a focus on memory bandwidth and computational intensity.</p>
         </div>
       </section>
@@ -210,10 +210,10 @@
         </article>
 
         <article id="respinquant" class="paper" aria-labelledby="respinquant-title">
-          <a class="paper-figure" href="fig-respinquant.webp" aria-label="Enlarge figure 5 from ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation"
-             data-figure="5" data-page="6" data-caption="ReSpinQuant rotates the component of the residual in a low-dimensional subspace and leaves the orthogonal component unchanged.">
-            <span class="art-area">
-              <img src="fig-respinquant.webp" alt="Projection, rotation, and reconstruction of the residual in ReSpinQuant" width="1356" height="894" fetchpriority="low" decoding="async">
+          <a class="paper-figure" style="aspect-ratio: auto" href="fig-respinquant.webp?v=2" aria-label="Enlarge figure 1 from ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation"
+             data-figure="1" data-page="1" data-caption="ReSpinQuant folds layer-wise rotations into the model weights and approximates the rotation on each residual path in a low-dimensional subspace.">
+            <span class="art-area" style="aspect-ratio: 1856 / 1264">
+              <img src="fig-respinquant.webp?v=2" alt="Global rotation, layer-wise transformation, and ReSpinQuant compared across attention and feed-forward blocks" width="1856" height="1264" fetchpriority="low" decoding="async">
             </span>
           </a>
           <div class="paper-content">
