@@ -38,39 +38,8 @@ window.addEventListener("resize", updateNav);
 window.addEventListener("load", updateNav);
 updateNav();
 
-const filters = document.getElementById("filters");
-const publications = document.getElementById("publications");
-const papers = [...document.querySelectorAll(".paper")];
-const contribution = document.getElementById("contribution");
-function selectYear(year) {
-  for (const button of filters.querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", String(button.dataset.year === year));
-  }
-  papers.forEach(paper => {
-    paper.hidden = year !== "all" && year !== paper.dataset.year;
-  });
-  const visible = papers.filter(paper => !paper.hidden);
-  contribution.hidden = !visible.some(paper => paper.querySelector(".authors sup"));
-  document.getElementById("results").textContent = visible.length + (visible.length === 1 ? " publication" : " publications") +
-    (year === "all" ? " in all years" : " in " + year);
-  updateNav();
-}
-filters.addEventListener("click", event => {
-  const button = event.target.closest("button");
-  if (!button) return;
-  selectYear(button.dataset.year);
-  if (publications.getBoundingClientRect().top < header.offsetHeight) publications.scrollIntoView();
-});
-filters.hidden = false;
-window.addEventListener("hashchange", () => {
-  const target = document.getElementById(location.hash.slice(1));
-  if (target?.matches(".paper[hidden]")) {
-    selectYear("all");
-    target.scrollIntoView();
-  }
-});
-
 // Without JavaScript, all publications and primary-source links are still visible.
+const papers = [...document.querySelectorAll(".paper")];
 const dialog = document.getElementById("citation");
 const entry = document.getElementById("bib-entry");
 const result = document.getElementById("copy-result");

@@ -9,10 +9,10 @@
     <meta property="og:title" content="Suyoung Kim | Seoul National University">
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://swiminn.github.io/">
-    <meta property="og:description" content="Research on efficient AI, publications, and education.">
+    <meta property="og:description" content="Research on efficient AI, education, and publications.">
     <meta property="og:image" content="https://swiminn.github.io/snu-gate.webp">
     <meta property="og:image:alt" content="An ink illustration of the main gate of Seoul National University.">
-    <link rel="icon" href="sk.svg" type="image/svg+xml">
+    <link rel="icon" href="sk.svg?v=2" type="image/svg+xml">
     <link rel="preload" href="sourceserif4.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
     <script>
@@ -20,8 +20,8 @@
         if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
       } catch {}
     </script>
-    <link rel="stylesheet" href="styles.css">
-    <script defer src="site.js"></script>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script defer src="site.js?v=2"></script>
   </head>
   <body>
     <a class="skip" href="#about">Skip to content</a>
@@ -44,7 +44,9 @@
       <symbol id="sun" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
       </symbol>
-      <symbol id="external" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+      <symbol id="scholar" viewBox="0 0 24 24">
+        <path d="m1.5 9 10.5-5 10.5 5L12 14 1.5 9ZM5.5 11v5.4C9.5 20 14.5 20 18.5 16.4V11M22 9.5V16"/>
+      </symbol>
       <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
       <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
       <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
@@ -52,11 +54,11 @@
 
     <header class="site-header">
       <div class="wrap bar">
-        <a class="wordmark" href="#about" aria-label="Suyoung Kim home">SK<span>.</span></a>
+        <a class="wordmark" href="#about" aria-label="Suyoung Kim home">Suyoung</a>
         <nav aria-label="Main navigation">
           <a href="#about" aria-current="location">About</a>
-          <a href="#publications">Publications</a>
           <a href="#education">Education</a>
+          <a href="#publications">Publications</a>
         </nav>
         <div class="theme-control" hidden>
           <button id="theme-switch" class="icon-button" type="button" aria-label="Switch to dark mode">
@@ -74,234 +76,15 @@
           <p>I work on <strong>efficient AI</strong>, with a focus on knowledge distillation, pruning, quantization, and KV cache compression. My goal is to reduce the cost of inference while preserving accuracy.</p>
           <address class="contact">
             <a href="mailto:ksyo96@snu.ac.kr"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>ksyo96@snu.ac.kr</a>
-            <a href="https://github.com/Swiminn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+            <span class="profile-links">
+              <a href="https://github.com/Swiminn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+              <a href="https://scholar.google.com/citations?user=hXC85zcAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+            </span>
           </address>
         </div>
         <div class="illustration">
           <img src="snu-gate.webp" width="1536" height="1024" fetchpriority="high" alt="The main gate of Seoul National University with Gwanak Mountain in the distance.">
         </div>
-      </section>
-
-      <section id="publications" aria-labelledby="papers-title">
-        <div class="section-head">
-          <h2 id="papers-title">Publications</h2>
-          <div id="filters" role="group" aria-label="Filter publications by year" hidden>
-            <button type="button" data-year="all" aria-pressed="true">All</button>
-            <button type="button" data-year="2027" aria-pressed="false">2027</button>
-            <button type="button" data-year="2026" aria-pressed="false">2026</button>
-            <button type="button" data-year="2025" aria-pressed="false">2025</button>
-            <button type="button" data-year="2024" aria-pressed="false">2024</button>
-          </div>
-          <span class="sr-only" id="results" role="status"></span>
-        </div>
-
-        <article id="bv-loss" class="paper" data-year="2027" aria-labelledby="bv-loss-title">
-          <div class="publication-meta">
-            <span class="venue">ICLR 2027</span>
-            <span class="note">Accepted</span>
-          </div>
-          <div class="paper-content">
-            <h3 id="bv-loss-title"><a href="https://arxiv.org/abs/2609.34832" target="_blank" rel="noopener">BV Loss: Block Verification-Aware Loss for Block Diffusion Speculative Decoding</a></h3>
-            <p class="authors"><span><strong>Suyoung Kim</strong></span>, <span>Jahyun Koo</span>, <span>Hyeonjin Kim</span>, <span>Inhyeok Bang</span>, <span>Seunghyun Lee</span>, <span>Hyunjae Oh</span>, <span>Baeseong Park</span>, <span>Dongsoo Lee</span></p>
-            <div class="paper-links">
-              <a href="https://arxiv.org/pdf/2609.34832" target="_blank" rel="noopener" aria-label="Paper PDF for BV Loss: Block Verification-Aware Loss for Block Diffusion Speculative Decoding"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
-              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for BV Loss: Block Verification-Aware Loss for Block Diffusion Speculative Decoding" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
-            </div>
-          </div>
-          <template class="bibtex">@inproceedings{kim2027bvloss,
-  title = {{BV Loss: Block Verification-Aware Loss for Block Diffusion Speculative Decoding}},
-  author = {Kim, Suyoung and Koo, Jahyun and Kim, Hyeonjin and Bang, Inhyeok and Lee, Seunghyun and Oh, Hyunjae and Park, Baeseong and Lee, Dongsoo},
-  booktitle = {International Conference on Learning Representations},
-  year = {2027},
-  note = {Accepted},
-  eprint = {2609.34832},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2609.34832}
-}</template>
-        </article>
-
-        <article id="fpot" class="paper" data-year="2026" aria-labelledby="fpot-title">
-          <div class="publication-meta">
-            <span class="venue">NeurIPS 2026</span>
-          </div>
-          <div class="paper-content">
-            <h3 id="fpot-title"><a href="https://arxiv.org/abs/2610.21257" target="_blank" rel="noopener">Fractional Power-of-Two Quantization for Efficient and Effective Multiplier-Free LLM Inference</a></h3>
-            <p class="authors"><span>Sunghyun Wee</span>, <span>Geunjae Choi<sup>*</sup></span>, <span>Hyeonjin Kim<sup>*</sup></span>, <span><strong>Suyoung Kim</strong><sup>*</sup></span>, <span>Nojun Kwak</span></p>
-            <div class="paper-links">
-              <a href="https://arxiv.org/pdf/2610.21257" target="_blank" rel="noopener" aria-label="Paper PDF for Fractional Power-of-Two Quantization for Efficient and Effective Multiplier-Free LLM Inference"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
-              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for Fractional Power-of-Two Quantization for Efficient and Effective Multiplier-Free LLM Inference" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
-            </div>
-          </div>
-          <template class="bibtex">@inproceedings{wee2026fractional,
-  title = {{Fractional Power-of-Two Quantization for Efficient and Effective Multiplier-Free LLM Inference}},
-  author = {Wee, Sunghyun and Choi, Geunjae and Kim, Hyeonjin and Kim, Suyoung and Kwak, Nojun},
-  booktitle = {Advances in Neural Information Processing Systems},
-  year = {2026},
-  url = {https://arxiv.org/abs/2610.21257}
-}</template>
-        </article>
-
-        <article id="goodq" class="paper" data-year="2026" aria-labelledby="goodq-title">
-          <div class="publication-meta">
-            <span class="venue">ECCV 2026</span>
-          </div>
-          <div class="paper-content">
-            <h3 id="goodq-title"><a href="https://doi.org/10.1007/978-3-032-37517-9_33" target="_blank" rel="noopener">Zero-Shot Quantization for Object Detectors using Off-the-Shelf Generative Models</a></h3>
-            <p class="authors"><span>Hyunho Lee<sup>*</sup></span>, <span>Kyomin Hwang<sup>*</sup></span>, <span>Hyeonjin Kim<sup>*</sup></span>, <span><strong>Suyoung Kim</strong></span>, <span>Sunghyun Wee</span>, <span>Nojun Kwak</span></p>
-            <div class="paper-links">
-              <a href="https://arxiv.org/pdf/2606.31456" target="_blank" rel="noopener" aria-label="Paper PDF for Zero-Shot Quantization for Object Detectors using Off-the-Shelf Generative Models"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
-              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for Zero-Shot Quantization for Object Detectors using Off-the-Shelf Generative Models" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
-            </div>
-          </div>
-          <template class="bibtex">@inproceedings{lee2026zeroshot,
-  title = {{Zero-Shot Quantization for Object Detectors using Off-the-Shelf Generative Models}},
-  author = {Lee, Hyunho and Hwang, Kyomin and Kim, Hyeonjin and Kim, Suyoung and Wee, Sunghyun and Kwak, Nojun},
-  booktitle = {Computer Vision -- ECCV 2026},
-  year = {2026},
-  pages = {591--606},
-  doi = {10.1007/978-3-032-37517-9_33},
-  url = {https://doi.org/10.1007/978-3-032-37517-9_33}
-}</template>
-        </article>
-
-        <article id="respinquant" class="paper" data-year="2026" aria-labelledby="respinquant-title">
-          <div class="publication-meta">
-            <span class="venue">ICML 2026</span>
-          </div>
-          <div class="paper-content">
-            <h3 id="respinquant-title"><a href="https://proceedings.mlr.press/v306/kim26bv.html" target="_blank" rel="noopener">ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation</a></h3>
-            <p class="authors"><span><strong>Suyoung Kim</strong></span>, <span>Sunghyun Wee<sup>*</sup></span>, <span>Hyeonjin Kim<sup>*</sup></span>, <span>Kyomin Hwang<sup>*</sup></span>, <span>Hyunho Lee<sup>*</sup></span>, <span>Nojun Kwak</span></p>
-            <div class="paper-links">
-              <a href="https://arxiv.org/pdf/2604.11080" target="_blank" rel="noopener" aria-label="Paper PDF for ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
-              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
-            </div>
-          </div>
-          <template class="bibtex">@inproceedings{pmlr-v306-kim26bv,
-  title = {{ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation}},
-  author = {Kim, Suyoung and Wee, Sunghyun and Kim, Hyeonjin and Hwang, Kyomin and Lee, Hyunho and Kwak, Nojun},
-  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
-  year = {2026},
-  series = {Proceedings of Machine Learning Research},
-  volume = {306},
-  pages = {59141--59154},
-  publisher = {PMLR},
-  url = {https://proceedings.mlr.press/v306/kim26bv.html}
-}</template>
-        </article>
-
-        <article id="alignment-aware" class="paper" data-year="2025" aria-labelledby="alignment-aware-title">
-          <div class="publication-meta">
-            <span class="venue">arXiv 2025</span>
-          </div>
-          <div class="paper-content">
-            <h3 id="alignment-aware-title"><a href="https://arxiv.org/abs/2511.07842v1" target="_blank" rel="noopener">Alignment-Aware Quantization for LLM Safety</a></h3>
-            <p class="authors"><span>Sunghyun Wee</span>, <span><strong>Suyoung Kim</strong><sup>*</sup></span>, <span>Hyeonjin Kim<sup>*</sup></span>, <span>Kyomin Hwang<sup>*</sup></span>, <span>Nojun Kwak</span></p>
-            <div class="paper-links">
-              <a href="https://arxiv.org/pdf/2511.07842v1" target="_blank" rel="noopener" aria-label="Paper PDF for Alignment-Aware Quantization for LLM Safety"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
-              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for Alignment-Aware Quantization for LLM Safety" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
-            </div>
-          </div>
-          <template class="bibtex">@misc{wee2025alignment,
-  title = {{Alignment-Aware Quantization for LLM Safety}},
-  author = {Wee, Sunghyun and Kim, Suyoung and Kim, Hyeonjin and Hwang, Kyomin and Kwak, Nojun},
-  year = {2025},
-  eprint = {2511.07842v1},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2511.07842v1}
-}</template>
-        </article>
-
-        <article id="teacher-calibration" class="paper" data-year="2025" aria-labelledby="teacher-calibration-title">
-          <div class="publication-meta">
-            <span class="venue">IEEE Access 2025</span>
-          </div>
-          <div class="paper-content">
-            <h3 id="teacher-calibration-title"><a href="https://doi.org/10.1109/ACCESS.2025.3585106" target="_blank" rel="noopener">The Role of Teacher Calibration in Knowledge Distillation</a></h3>
-            <p class="authors"><span><strong>Suyoung Kim</strong></span>, <span>Seonguk Park</span>, <span>Junhoo Lee</span>, <span>Nojun Kwak</span></p>
-            <div class="paper-links">
-              <a href="https://arxiv.org/pdf/2508.20224" target="_blank" rel="noopener" aria-label="Paper PDF for The Role of Teacher Calibration in Knowledge Distillation"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
-              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for The Role of Teacher Calibration in Knowledge Distillation" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
-            </div>
-          </div>
-          <template class="bibtex">@article{kim2025teacher,
-  title = {{The Role of Teacher Calibration in Knowledge Distillation}},
-  author = {Kim, Suyoung and Park, Seonguk and Lee, Junhoo and Kwak, Nojun},
-  year = {2025},
-  journal = {IEEE Access},
-  volume = {13},
-  pages = {115548--115557},
-  doi = {10.1109/ACCESS.2025.3585106},
-  url = {https://doi.org/10.1109/ACCESS.2025.3585106}
-}</template>
-        </article>
-
-        <article id="ento" class="paper" data-year="2024" aria-labelledby="ento-title">
-          <div class="publication-meta">
-            <span class="venue">BMVC 2024</span>
-          </div>
-          <div class="paper-content">
-            <h3 id="ento-title"><a href="https://bmvc2024.org/proceedings/199/" target="_blank" rel="noopener">A Revisit to the Decoder for Camouflaged Object Detection</a></h3>
-            <p class="authors"><span>Seung Woo Ko<sup>*</sup></span>, <span>Joopyo Hong<sup>*</sup></span>, <span><strong>Suyoung Kim</strong><sup>*</sup></span>, <span>Seungjai Bang<sup>*</sup></span>, <span>Sungzoon Cho</span>, <span>Nojun Kwak</span>, <span>Hyung-Sin Kim</span>, <span>Joonseok Lee</span></p>
-            <div class="paper-links">
-              <a href="https://bmva-archive.org.uk/bmvc/2024/papers/Paper_199/paper.pdf" target="_blank" rel="noopener" aria-label="Paper PDF for A Revisit to the Decoder for Camouflaged Object Detection"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
-              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for A Revisit to the Decoder for Camouflaged Object Detection" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
-            </div>
-          </div>
-          <template class="bibtex">@inproceedings{Ko_2024_BMVC,
-  title = {{A Revisit to the Decoder for Camouflaged Object Detection}},
-  author = {Ko, Seung Woo and Hong, Joopyo and Kim, Suyoung and Bang, Seungjai and Cho, Sungzoon and Kwak, Nojun and Kim, Hyung-Sin and Lee, Joonseok},
-  booktitle = {35th British Machine Vision Conference},
-  year = {2024},
-  publisher = {BMVA},
-  url = {https://bmvc2024.org/proceedings/199/}
-}</template>
-        </article>
-
-        <article id="coreset-selection" class="paper" data-year="2024" aria-labelledby="coreset-selection-title">
-          <div class="publication-meta">
-            <span class="venue" title="CVPR Workshops">CVPRW 2024</span>
-          </div>
-          <div class="paper-content">
-            <h3 id="coreset-selection-title"><a href="https://openaccess.thecvf.com/content/CVPR2024W/DDCV/html/Lee_Coreset_Selection_for_Object_Detection_CVPRW_2024_paper.html" target="_blank" rel="noopener">Coreset Selection for Object Detection</a></h3>
-            <p class="authors"><span>Hojun Lee</span>, <span><strong>Suyoung Kim</strong></span>, <span>Junhoo Lee</span>, <span>Jaeyoung Yoo</span>, <span>Nojun Kwak</span></p>
-            <div class="paper-links">
-              <a href="https://openaccess.thecvf.com/content/CVPR2024W/DDCV/papers/Lee_Coreset_Selection_for_Object_Detection_CVPRW_2024_paper.pdf" target="_blank" rel="noopener" aria-label="Paper PDF for Coreset Selection for Object Detection"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
-              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for Coreset Selection for Object Detection" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
-            </div>
-          </div>
-          <template class="bibtex">@inproceedings{Lee_2024_CVPR,
-  title = {{Coreset Selection for Object Detection}},
-  author = {Lee, Hojun and Kim, Suyoung and Lee, Junhoo and Yoo, Jaeyoung and Kwak, Nojun},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
-  year = {2024},
-  pages = {7682--7691},
-  url = {https://openaccess.thecvf.com/content/CVPR2024W/DDCV/html/Lee_Coreset_Selection_for_Object_Detection_CVPRW_2024_paper.html}
-}</template>
-        </article>
-
-        <article id="pink-elephant" class="paper" data-year="2024" aria-labelledby="pink-elephant-title">
-          <div class="publication-meta">
-            <span class="venue" title="CVPR Workshops">CVPRW 2024</span>
-          </div>
-          <div class="paper-content">
-            <h3 id="pink-elephant-title"><a href="https://openaccess.thecvf.com/content/CVPR2024W/ReGenAI/html/Hwang_Do_Not_Think_About_Pink_Elephant_CVPRW_2024_paper.html" target="_blank" rel="noopener">Do Not Think About Pink Elephant!</a></h3>
-            <p class="authors"><span>Kyomin Hwang<sup>*</sup></span>, <span><strong>Suyoung Kim</strong><sup>*</sup></span>, <span>Junhoo Lee<sup>*</sup></span>, <span>Nojun Kwak</span></p>
-            <div class="paper-links">
-              <a href="https://openaccess.thecvf.com/content/CVPR2024W/ReGenAI/papers/Hwang_Do_Not_Think_About_Pink_Elephant_CVPRW_2024_paper.pdf" target="_blank" rel="noopener" aria-label="Paper PDF for Do Not Think About Pink Elephant!"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
-              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for Do Not Think About Pink Elephant!" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
-            </div>
-          </div>
-          <template class="bibtex">@inproceedings{Hwang_2024_CVPR,
-  title = {{Do Not Think About Pink Elephant!}},
-  author = {Hwang, Kyomin and Kim, Suyoung and Lee, Junhoo and Kwak, Nojun},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
-  year = {2024},
-  pages = {8296--8303},
-  url = {https://openaccess.thecvf.com/content/CVPR2024W/ReGenAI/html/Hwang_Do_Not_Think_About_Pink_Elephant_CVPRW_2024_paper.html}
-}</template>
-        </article>
-
-        <p id="contribution"><sup>*</sup> Equal contribution</p>
       </section>
 
       <section id="education" aria-labelledby="education-title">
@@ -331,6 +114,220 @@
             <p class="dates"><time datetime="2020-01">Jan 2020</time> – <time datetime="2020-05">May 2020</time></p>
           </li>
         </ol>
+      </section>
+
+      <section id="publications" aria-labelledby="papers-title">
+        <div class="section-head">
+          <h2 id="papers-title">Publications</h2>
+        </div>
+
+        <article id="bv-loss" class="paper" aria-labelledby="bv-loss-title">
+          <div class="publication-meta">
+            <span class="venue">ICLR 2027</span>
+            <span class="note">Accepted</span>
+          </div>
+          <div class="paper-content">
+            <h3 id="bv-loss-title"><a href="https://arxiv.org/abs/2609.34832" target="_blank" rel="noopener">BV Loss: Block Verification-Aware Loss for Block Diffusion Speculative Decoding</a></h3>
+            <p class="authors"><span><strong>Suyoung Kim</strong></span>, <span>Jahyun Koo</span>, <span>Hyeonjin Kim</span>, <span>Inhyeok Bang</span>, <span>Seunghyun Lee</span>, <span>Hyunjae Oh</span>, <span>Baeseong Park</span>, <span>Dongsoo Lee</span></p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/pdf/2609.34832" target="_blank" rel="noopener" aria-label="Paper PDF for BV Loss: Block Verification-Aware Loss for Block Diffusion Speculative Decoding"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
+              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for BV Loss: Block Verification-Aware Loss for Block Diffusion Speculative Decoding" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
+            </div>
+          </div>
+          <template class="bibtex">@inproceedings{kim2027bvloss,
+  title = {{BV Loss: Block Verification-Aware Loss for Block Diffusion Speculative Decoding}},
+  author = {Kim, Suyoung and Koo, Jahyun and Kim, Hyeonjin and Bang, Inhyeok and Lee, Seunghyun and Oh, Hyunjae and Park, Baeseong and Lee, Dongsoo},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  note = {Accepted},
+  eprint = {2609.34832},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2609.34832}
+}</template>
+        </article>
+
+        <article id="fpot" class="paper" aria-labelledby="fpot-title">
+          <div class="publication-meta">
+            <span class="venue">NeurIPS 2026</span>
+          </div>
+          <div class="paper-content">
+            <h3 id="fpot-title"><a href="https://arxiv.org/abs/2610.21257" target="_blank" rel="noopener">Fractional Power-of-Two Quantization for Efficient and Effective Multiplier-Free LLM Inference</a></h3>
+            <p class="authors"><span>Sunghyun Wee</span>, <span>Geunjae Choi<sup>*</sup></span>, <span>Hyeonjin Kim<sup>*</sup></span>, <span><strong>Suyoung Kim</strong><sup>*</sup></span>, <span>Nojun Kwak</span></p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/pdf/2610.21257" target="_blank" rel="noopener" aria-label="Paper PDF for Fractional Power-of-Two Quantization for Efficient and Effective Multiplier-Free LLM Inference"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
+              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for Fractional Power-of-Two Quantization for Efficient and Effective Multiplier-Free LLM Inference" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
+            </div>
+          </div>
+          <template class="bibtex">@inproceedings{wee2026fractional,
+  title = {{Fractional Power-of-Two Quantization for Efficient and Effective Multiplier-Free LLM Inference}},
+  author = {Wee, Sunghyun and Choi, Geunjae and Kim, Hyeonjin and Kim, Suyoung and Kwak, Nojun},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2026},
+  url = {https://arxiv.org/abs/2610.21257}
+}</template>
+        </article>
+
+        <article id="goodq" class="paper" aria-labelledby="goodq-title">
+          <div class="publication-meta">
+            <span class="venue">ECCV 2026</span>
+          </div>
+          <div class="paper-content">
+            <h3 id="goodq-title"><a href="https://doi.org/10.1007/978-3-032-37517-9_33" target="_blank" rel="noopener">Zero-Shot Quantization for Object Detectors using Off-the-Shelf Generative Models</a></h3>
+            <p class="authors"><span>Hyunho Lee<sup>*</sup></span>, <span>Kyomin Hwang<sup>*</sup></span>, <span>Hyeonjin Kim<sup>*</sup></span>, <span><strong>Suyoung Kim</strong></span>, <span>Sunghyun Wee</span>, <span>Nojun Kwak</span></p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/pdf/2606.31456" target="_blank" rel="noopener" aria-label="Paper PDF for Zero-Shot Quantization for Object Detectors using Off-the-Shelf Generative Models"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
+              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for Zero-Shot Quantization for Object Detectors using Off-the-Shelf Generative Models" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
+            </div>
+          </div>
+          <template class="bibtex">@inproceedings{lee2026zeroshot,
+  title = {{Zero-Shot Quantization for Object Detectors using Off-the-Shelf Generative Models}},
+  author = {Lee, Hyunho and Hwang, Kyomin and Kim, Hyeonjin and Kim, Suyoung and Wee, Sunghyun and Kwak, Nojun},
+  booktitle = {Computer Vision -- ECCV 2026},
+  year = {2026},
+  pages = {591--606},
+  doi = {10.1007/978-3-032-37517-9_33},
+  url = {https://doi.org/10.1007/978-3-032-37517-9_33}
+}</template>
+        </article>
+
+        <article id="respinquant" class="paper" aria-labelledby="respinquant-title">
+          <div class="publication-meta">
+            <span class="venue">ICML 2026</span>
+          </div>
+          <div class="paper-content">
+            <h3 id="respinquant-title"><a href="https://proceedings.mlr.press/v306/kim26bv.html" target="_blank" rel="noopener">ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation</a></h3>
+            <p class="authors"><span><strong>Suyoung Kim</strong></span>, <span>Sunghyun Wee<sup>*</sup></span>, <span>Hyeonjin Kim<sup>*</sup></span>, <span>Kyomin Hwang<sup>*</sup></span>, <span>Hyunho Lee<sup>*</sup></span>, <span>Nojun Kwak</span></p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/pdf/2604.11080" target="_blank" rel="noopener" aria-label="Paper PDF for ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
+              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
+            </div>
+          </div>
+          <template class="bibtex">@inproceedings{pmlr-v306-kim26bv,
+  title = {{ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation}},
+  author = {Kim, Suyoung and Wee, Sunghyun and Kim, Hyeonjin and Hwang, Kyomin and Lee, Hyunho and Kwak, Nojun},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  year = {2026},
+  series = {Proceedings of Machine Learning Research},
+  volume = {306},
+  pages = {59141--59154},
+  publisher = {PMLR},
+  url = {https://proceedings.mlr.press/v306/kim26bv.html}
+}</template>
+        </article>
+
+        <article id="alignment-aware" class="paper" aria-labelledby="alignment-aware-title">
+          <div class="publication-meta">
+            <span class="venue">arXiv 2025</span>
+          </div>
+          <div class="paper-content">
+            <h3 id="alignment-aware-title"><a href="https://arxiv.org/abs/2511.07842v1" target="_blank" rel="noopener">Alignment-Aware Quantization for LLM Safety</a></h3>
+            <p class="authors"><span>Sunghyun Wee</span>, <span><strong>Suyoung Kim</strong><sup>*</sup></span>, <span>Hyeonjin Kim<sup>*</sup></span>, <span>Kyomin Hwang<sup>*</sup></span>, <span>Nojun Kwak</span></p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/pdf/2511.07842v1" target="_blank" rel="noopener" aria-label="Paper PDF for Alignment-Aware Quantization for LLM Safety"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
+              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for Alignment-Aware Quantization for LLM Safety" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
+            </div>
+          </div>
+          <template class="bibtex">@misc{wee2025alignment,
+  title = {{Alignment-Aware Quantization for LLM Safety}},
+  author = {Wee, Sunghyun and Kim, Suyoung and Kim, Hyeonjin and Hwang, Kyomin and Kwak, Nojun},
+  year = {2025},
+  eprint = {2511.07842v1},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2511.07842v1}
+}</template>
+        </article>
+
+        <article id="teacher-calibration" class="paper" aria-labelledby="teacher-calibration-title">
+          <div class="publication-meta">
+            <span class="venue">IEEE Access 2025</span>
+          </div>
+          <div class="paper-content">
+            <h3 id="teacher-calibration-title"><a href="https://doi.org/10.1109/ACCESS.2025.3585106" target="_blank" rel="noopener">The Role of Teacher Calibration in Knowledge Distillation</a></h3>
+            <p class="authors"><span><strong>Suyoung Kim</strong></span>, <span>Seonguk Park</span>, <span>Junhoo Lee</span>, <span>Nojun Kwak</span></p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/pdf/2508.20224" target="_blank" rel="noopener" aria-label="Paper PDF for The Role of Teacher Calibration in Knowledge Distillation"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
+              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for The Role of Teacher Calibration in Knowledge Distillation" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
+            </div>
+          </div>
+          <template class="bibtex">@article{kim2025teacher,
+  title = {{The Role of Teacher Calibration in Knowledge Distillation}},
+  author = {Kim, Suyoung and Park, Seonguk and Lee, Junhoo and Kwak, Nojun},
+  year = {2025},
+  journal = {IEEE Access},
+  volume = {13},
+  pages = {115548--115557},
+  doi = {10.1109/ACCESS.2025.3585106},
+  url = {https://doi.org/10.1109/ACCESS.2025.3585106}
+}</template>
+        </article>
+
+        <article id="ento" class="paper" aria-labelledby="ento-title">
+          <div class="publication-meta">
+            <span class="venue">BMVC 2024</span>
+          </div>
+          <div class="paper-content">
+            <h3 id="ento-title"><a href="https://bmvc2024.org/proceedings/199/" target="_blank" rel="noopener">A Revisit to the Decoder for Camouflaged Object Detection</a></h3>
+            <p class="authors"><span>Seung Woo Ko<sup>*</sup></span>, <span>Joopyo Hong<sup>*</sup></span>, <span><strong>Suyoung Kim</strong><sup>*</sup></span>, <span>Seungjai Bang<sup>*</sup></span>, <span>Sungzoon Cho</span>, <span>Nojun Kwak</span>, <span>Hyung-Sin Kim</span>, <span>Joonseok Lee</span></p>
+            <div class="paper-links">
+              <a href="https://bmva-archive.org.uk/bmvc/2024/papers/Paper_199/paper.pdf" target="_blank" rel="noopener" aria-label="Paper PDF for A Revisit to the Decoder for Camouflaged Object Detection"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
+              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for A Revisit to the Decoder for Camouflaged Object Detection" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
+            </div>
+          </div>
+          <template class="bibtex">@inproceedings{Ko_2024_BMVC,
+  title = {{A Revisit to the Decoder for Camouflaged Object Detection}},
+  author = {Ko, Seung Woo and Hong, Joopyo and Kim, Suyoung and Bang, Seungjai and Cho, Sungzoon and Kwak, Nojun and Kim, Hyung-Sin and Lee, Joonseok},
+  booktitle = {35th British Machine Vision Conference},
+  year = {2024},
+  publisher = {BMVA},
+  url = {https://bmvc2024.org/proceedings/199/}
+}</template>
+        </article>
+
+        <article id="coreset-selection" class="paper" aria-labelledby="coreset-selection-title">
+          <div class="publication-meta">
+            <span class="venue" title="CVPR Workshops">CVPRW 2024</span>
+          </div>
+          <div class="paper-content">
+            <h3 id="coreset-selection-title"><a href="https://openaccess.thecvf.com/content/CVPR2024W/DDCV/html/Lee_Coreset_Selection_for_Object_Detection_CVPRW_2024_paper.html" target="_blank" rel="noopener">Coreset Selection for Object Detection</a></h3>
+            <p class="authors"><span>Hojun Lee</span>, <span><strong>Suyoung Kim</strong></span>, <span>Junhoo Lee</span>, <span>Jaeyoung Yoo</span>, <span>Nojun Kwak</span></p>
+            <div class="paper-links">
+              <a href="https://openaccess.thecvf.com/content/CVPR2024W/DDCV/papers/Lee_Coreset_Selection_for_Object_Detection_CVPRW_2024_paper.pdf" target="_blank" rel="noopener" aria-label="Paper PDF for Coreset Selection for Object Detection"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
+              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for Coreset Selection for Object Detection" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
+            </div>
+          </div>
+          <template class="bibtex">@inproceedings{Lee_2024_CVPR,
+  title = {{Coreset Selection for Object Detection}},
+  author = {Lee, Hojun and Kim, Suyoung and Lee, Junhoo and Yoo, Jaeyoung and Kwak, Nojun},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
+  year = {2024},
+  pages = {7682--7691},
+  url = {https://openaccess.thecvf.com/content/CVPR2024W/DDCV/html/Lee_Coreset_Selection_for_Object_Detection_CVPRW_2024_paper.html}
+}</template>
+        </article>
+
+        <article id="pink-elephant" class="paper" aria-labelledby="pink-elephant-title">
+          <div class="publication-meta">
+            <span class="venue" title="CVPR Workshops">CVPRW 2024</span>
+          </div>
+          <div class="paper-content">
+            <h3 id="pink-elephant-title"><a href="https://openaccess.thecvf.com/content/CVPR2024W/ReGenAI/html/Hwang_Do_Not_Think_About_Pink_Elephant_CVPRW_2024_paper.html" target="_blank" rel="noopener">Do Not Think About Pink Elephant!</a></h3>
+            <p class="authors"><span>Kyomin Hwang<sup>*</sup></span>, <span><strong>Suyoung Kim</strong><sup>*</sup></span>, <span>Junhoo Lee<sup>*</sup></span>, <span>Nojun Kwak</span></p>
+            <div class="paper-links">
+              <a href="https://openaccess.thecvf.com/content/CVPR2024W/ReGenAI/papers/Hwang_Do_Not_Think_About_Pink_Elephant_CVPRW_2024_paper.pdf" target="_blank" rel="noopener" aria-label="Paper PDF for Do Not Think About Pink Elephant!"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
+              <button type="button" class="citation-trigger" aria-haspopup="dialog" aria-controls="citation" aria-label="BibTeX for Do Not Think About Pink Elephant!" hidden><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</button>
+            </div>
+          </div>
+          <template class="bibtex">@inproceedings{Hwang_2024_CVPR,
+  title = {{Do Not Think About Pink Elephant!}},
+  author = {Hwang, Kyomin and Kim, Suyoung and Lee, Junhoo and Kwak, Nojun},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
+  year = {2024},
+  pages = {8296--8303},
+  url = {https://openaccess.thecvf.com/content/CVPR2024W/ReGenAI/html/Hwang_Do_Not_Think_About_Pink_Elephant_CVPRW_2024_paper.html}
+}</template>
+        </article>
+
+        <p id="contribution"><sup>*</sup> Equal contribution</p>
       </section>
     </main>
 
