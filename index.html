@@ -4,24 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Suyoung Kim | Efficient AI · Seoul National University</title>
-    <meta name="description" content="Suyoung Kim is an integrated M.S./Ph.D. student at Seoul National University working on efficient AI, including quantization, knowledge distillation, pruning, and KV cache compression.">
+    <meta name="description" content="Suyoung Kim studies efficient AI at Seoul National University, with interests in model compression, speculative decoding, and hardware-aware AI training and inference.">
     <link rel="canonical" href="https://swiminn.github.io/">
     <meta property="og:title" content="Suyoung Kim | Seoul National University">
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://swiminn.github.io/">
-    <meta property="og:description" content="Research on efficient AI, education, and publications.">
-    <meta property="og:image" content="https://swiminn.github.io/snu-gate.webp">
-    <meta property="og:image:alt" content="An ink illustration of the main gate of Seoul National University.">
+    <meta property="og:description" content="Efficient AI, model compression, speculative decoding, and hardware-aware training and inference.">
     <link rel="icon" href="sk.svg?v=2" type="image/svg+xml">
-    <link rel="preload" href="sourceserif4.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
     <script>
       try {
         if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
       } catch {}
     </script>
-    <link rel="stylesheet" href="styles.css?v=2">
-    <script defer src="site.js?v=2"></script>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <script defer src="site.js?v=3"></script>
   </head>
   <body>
     <a class="skip" href="#about">Skip to content</a>
@@ -50,6 +46,9 @@
       <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
       <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
       <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+      <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
     </svg>
 
     <header class="site-header">
@@ -70,10 +69,10 @@
 
     <main class="wrap">
       <section id="about" class="profile" aria-labelledby="name">
-        <div class="intro">
+        <div class="identity">
           <h1 id="name">Suyoung Kim</h1>
-          <p>I’m an integrated M.S./Ph.D. student at <a href="https://en.snu.ac.kr/">Seoul National University</a>, advised by Prof. Nojun Kwak in the <a href="https://mipal.snu.ac.kr/">Machine Intelligence &amp; Pattern Analysis Lab</a>.</p>
-          <p>I work on <strong>efficient AI</strong>, with a focus on knowledge distillation, pruning, quantization, and KV cache compression. My goal is to reduce the cost of inference while preserving accuracy.</p>
+          <p class="role">Integrated M.S./Ph.D. student</p>
+          <p class="affiliation"><a href="https://en.snu.ac.kr/">Seoul National University</a><br><a href="https://mipal.snu.ac.kr/">Machine Intelligence &amp; Pattern Analysis Lab</a><br>Advised by Prof. Nojun Kwak</p>
           <address class="contact">
             <a href="mailto:ksyo96@snu.ac.kr"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>ksyo96@snu.ac.kr</a>
             <span class="profile-links">
@@ -82,8 +81,11 @@
             </span>
           </address>
         </div>
-        <div class="illustration">
-          <img src="snu-gate.webp" width="1536" height="1024" fetchpriority="high" alt="The main gate of Seoul National University with Gwanak Mountain in the distance.">
+        <div class="intro">
+          <h2>Research interests</h2>
+          <p>I work on <strong>efficient AI</strong>, using knowledge distillation, pruning, and quantization to reduce inference costs while preserving accuracy.</p>
+          <p>For large language models, I study KV cache compression and speculative decoding. My recent work explores how to train draft models so that the target model accepts more tokens per verification step.</p>
+          <p>I’m also interested in <strong>hardware-aware AI training and inference</strong>, particularly how memory bandwidth and support for low-precision arithmetic affect training throughput and inference latency across devices.</p>
         </div>
       </section>
 
@@ -122,11 +124,17 @@
         </div>
 
         <article id="bv-loss" class="paper" aria-labelledby="bv-loss-title">
-          <div class="publication-meta">
-            <span class="venue">ICLR 2027</span>
-            <span class="note">Accepted</span>
-          </div>
+          <a class="paper-figure" href="fig-bv-loss.webp" aria-label="Enlarge figure 2 from BV Loss: Block Verification-Aware Loss for Block Diffusion Speculative Decoding"
+             data-figure="2" data-page="4" data-caption="Token-wise losses treat draft positions separately. BV Loss uses the probability of retaining each draft prefix to optimize the expected number of accepted tokens.">
+            <span class="art-area detail">
+              <img src="fig-bv-loss.webp" alt="Token-wise losses and block verification loss for a four-token draft" width="1616" height="408" fetchpriority="low" decoding="async">
+            </span>
+          </a>
           <div class="paper-content">
+            <div class="publication-meta">
+              <span class="venue">ICLR 2027</span>
+              <span class="note">Accepted</span>
+            </div>
             <h3 id="bv-loss-title"><a href="https://arxiv.org/abs/2609.34832" target="_blank" rel="noopener">BV Loss: Block Verification-Aware Loss for Block Diffusion Speculative Decoding</a></h3>
             <p class="authors"><span><strong>Suyoung Kim</strong></span>, <span>Jahyun Koo</span>, <span>Hyeonjin Kim</span>, <span>Inhyeok Bang</span>, <span>Seunghyun Lee</span>, <span>Hyunjae Oh</span>, <span>Baeseong Park</span>, <span>Dongsoo Lee</span></p>
             <div class="paper-links">
@@ -147,10 +155,16 @@
         </article>
 
         <article id="fpot" class="paper" aria-labelledby="fpot-title">
-          <div class="publication-meta">
-            <span class="venue">NeurIPS 2026</span>
-          </div>
+          <a class="paper-figure" href="fig-fpot.webp" aria-label="Enlarge figure 1 from Fractional Power-of-Two Quantization for Efficient and Effective Multiplier-Free LLM Inference"
+             data-figure="1" data-page="4" data-caption="The four diagrams compare INT4 multiplication, power-of-two shifts, and the fractional power-of-two design, including its extra adder.">
+            <span class="art-area detail">
+              <img src="fig-fpot.webp" alt="Processing elements for INT4, power-of-two, and fractional power-of-two arithmetic" width="1568" height="420" fetchpriority="low" decoding="async">
+            </span>
+          </a>
           <div class="paper-content">
+            <div class="publication-meta">
+              <span class="venue">NeurIPS 2026</span>
+            </div>
             <h3 id="fpot-title"><a href="https://arxiv.org/abs/2610.21257" target="_blank" rel="noopener">Fractional Power-of-Two Quantization for Efficient and Effective Multiplier-Free LLM Inference</a></h3>
             <p class="authors"><span>Sunghyun Wee</span>, <span>Geunjae Choi<sup>*</sup></span>, <span>Hyeonjin Kim<sup>*</sup></span>, <span><strong>Suyoung Kim</strong><sup>*</sup></span>, <span>Nojun Kwak</span></p>
             <div class="paper-links">
@@ -168,10 +182,16 @@
         </article>
 
         <article id="goodq" class="paper" aria-labelledby="goodq-title">
-          <div class="publication-meta">
-            <span class="venue">ECCV 2026</span>
-          </div>
+          <a class="paper-figure" href="fig-goodq.webp" aria-label="Enlarge figure 2 from Zero-Shot Quantization for Object Detectors using Off-the-Shelf Generative Models"
+             data-figure="2" data-page="6" data-caption="GoodQ generates images, selects samples to reflect the detector’s estimated class distribution, and trains the quantized detector with predictions from a teacher model.">
+            <span class="art-area">
+              <img src="fig-goodq.webp" alt="Image generation, sample selection, and noise reduction in GoodQ" width="1765" height="785" fetchpriority="low" decoding="async">
+            </span>
+          </a>
           <div class="paper-content">
+            <div class="publication-meta">
+              <span class="venue">ECCV 2026</span>
+            </div>
             <h3 id="goodq-title"><a href="https://doi.org/10.1007/978-3-032-37517-9_33" target="_blank" rel="noopener">Zero-Shot Quantization for Object Detectors using Off-the-Shelf Generative Models</a></h3>
             <p class="authors"><span>Hyunho Lee<sup>*</sup></span>, <span>Kyomin Hwang<sup>*</sup></span>, <span>Hyeonjin Kim<sup>*</sup></span>, <span><strong>Suyoung Kim</strong></span>, <span>Sunghyun Wee</span>, <span>Nojun Kwak</span></p>
             <div class="paper-links">
@@ -191,10 +211,16 @@
         </article>
 
         <article id="respinquant" class="paper" aria-labelledby="respinquant-title">
-          <div class="publication-meta">
-            <span class="venue">ICML 2026</span>
-          </div>
+          <a class="paper-figure" href="fig-respinquant.webp" aria-label="Enlarge figure 5 from ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation"
+             data-figure="5" data-page="6" data-caption="ReSpinQuant rotates the component of the residual in a low-dimensional subspace and leaves the orthogonal component unchanged.">
+            <span class="art-area">
+              <img src="fig-respinquant.webp" alt="Projection, rotation, and reconstruction of the residual in ReSpinQuant" width="1356" height="894" fetchpriority="low" decoding="async">
+            </span>
+          </a>
           <div class="paper-content">
+            <div class="publication-meta">
+              <span class="venue">ICML 2026</span>
+            </div>
             <h3 id="respinquant-title"><a href="https://proceedings.mlr.press/v306/kim26bv.html" target="_blank" rel="noopener">ReSpinQuant: Efficient Layer-Wise LLM Quantization via Subspace Residual Rotation Approximation</a></h3>
             <p class="authors"><span><strong>Suyoung Kim</strong></span>, <span>Sunghyun Wee<sup>*</sup></span>, <span>Hyeonjin Kim<sup>*</sup></span>, <span>Kyomin Hwang<sup>*</sup></span>, <span>Hyunho Lee<sup>*</sup></span>, <span>Nojun Kwak</span></p>
             <div class="paper-links">
@@ -216,10 +242,16 @@
         </article>
 
         <article id="alignment-aware" class="paper" aria-labelledby="alignment-aware-title">
-          <div class="publication-meta">
-            <span class="venue">arXiv 2025</span>
-          </div>
+          <a class="paper-figure" href="fig-alignment-aware.webp" aria-label="Enlarge figure 2 from Alignment-Aware Quantization for LLM Safety"
+             data-figure="2" data-page="2" data-caption="The lower pipeline adds an alignment-aware transformation before quantization to help preserve the safety behavior of the fine-tuned model.">
+            <span class="art-area">
+              <img src="fig-alignment-aware.webp" alt="Standard and alignment-aware paths from fine-tuning to quantization" width="1848" height="824" fetchpriority="low" decoding="async">
+            </span>
+          </a>
           <div class="paper-content">
+            <div class="publication-meta">
+              <span class="venue">arXiv 2025</span>
+            </div>
             <h3 id="alignment-aware-title"><a href="https://arxiv.org/abs/2511.07842v1" target="_blank" rel="noopener">Alignment-Aware Quantization for LLM Safety</a></h3>
             <p class="authors"><span>Sunghyun Wee</span>, <span><strong>Suyoung Kim</strong><sup>*</sup></span>, <span>Hyeonjin Kim<sup>*</sup></span>, <span>Kyomin Hwang<sup>*</sup></span>, <span>Nojun Kwak</span></p>
             <div class="paper-links">
@@ -238,10 +270,16 @@
         </article>
 
         <article id="teacher-calibration" class="paper" aria-labelledby="teacher-calibration-title">
-          <div class="publication-meta">
-            <span class="venue">IEEE Access 2025</span>
-          </div>
+          <a class="paper-figure" href="fig-teacher-calibration.webp" aria-label="Enlarge figure 1 from The Role of Teacher Calibration in Knowledge Distillation"
+             data-figure="1" data-page="2" data-caption="The plots compare student accuracy with teacher accuracy and teacher calibration error for two student architectures on CIFAR-100.">
+            <span class="art-area">
+              <img src="fig-teacher-calibration.webp" alt="Scatter plots of student accuracy against teacher accuracy and calibration error" width="1496" height="1168" fetchpriority="low" decoding="async">
+            </span>
+          </a>
           <div class="paper-content">
+            <div class="publication-meta">
+              <span class="venue">IEEE Access 2025</span>
+            </div>
             <h3 id="teacher-calibration-title"><a href="https://doi.org/10.1109/ACCESS.2025.3585106" target="_blank" rel="noopener">The Role of Teacher Calibration in Knowledge Distillation</a></h3>
             <p class="authors"><span><strong>Suyoung Kim</strong></span>, <span>Seonguk Park</span>, <span>Junhoo Lee</span>, <span>Nojun Kwak</span></p>
             <div class="paper-links">
@@ -262,10 +300,16 @@
         </article>
 
         <article id="ento" class="paper" aria-labelledby="ento-title">
-          <div class="publication-meta">
-            <span class="venue">BMVC 2024</span>
-          </div>
+          <a class="paper-figure" href="fig-ento.webp" aria-label="Enlarge figure 7 from A Revisit to the Decoder for Camouflaged Object Detection"
+             data-figure="7" data-page="10" data-caption="Two examples of camouflaged objects show the input image, the ground-truth boundary, and the spatial attention map from the Retouch Decoder.">
+            <span class="art-area">
+              <img src="fig-ento.webp" alt="Camouflaged objects, edge labels, and spatial attention maps" width="1134" height="581" fetchpriority="low" decoding="async">
+            </span>
+          </a>
           <div class="paper-content">
+            <div class="publication-meta">
+              <span class="venue">BMVC 2024</span>
+            </div>
             <h3 id="ento-title"><a href="https://bmvc2024.org/proceedings/199/" target="_blank" rel="noopener">A Revisit to the Decoder for Camouflaged Object Detection</a></h3>
             <p class="authors"><span>Seung Woo Ko<sup>*</sup></span>, <span>Joopyo Hong<sup>*</sup></span>, <span><strong>Suyoung Kim</strong><sup>*</sup></span>, <span>Seungjai Bang<sup>*</sup></span>, <span>Sungzoon Cho</span>, <span>Nojun Kwak</span>, <span>Hyung-Sin Kim</span>, <span>Joonseok Lee</span></p>
             <div class="paper-links">
@@ -284,10 +328,16 @@
         </article>
 
         <article id="coreset-selection" class="paper" aria-labelledby="coreset-selection-title">
-          <div class="publication-meta">
-            <span class="venue" title="CVPR Workshops">CVPRW 2024</span>
-          </div>
+          <a class="paper-figure" href="fig-coreset-selection.webp" aria-label="Enlarge figure 1 from Coreset Selection for Object Detection"
+             data-figure="1" data-page="1" data-caption="In object detection, a single image can contain several objects that differ in how useful they are for training. This complicates the choice of a representative subset.">
+            <span class="art-area detail">
+              <img src="fig-coreset-selection.webp" alt="Coreset selection for classification and multi-object detection" width="1452" height="1182" fetchpriority="low" decoding="async">
+            </span>
+          </a>
           <div class="paper-content">
+            <div class="publication-meta">
+              <span class="venue" title="CVPR Workshops">CVPRW 2024</span>
+            </div>
             <h3 id="coreset-selection-title"><a href="https://openaccess.thecvf.com/content/CVPR2024W/DDCV/html/Lee_Coreset_Selection_for_Object_Detection_CVPRW_2024_paper.html" target="_blank" rel="noopener">Coreset Selection for Object Detection</a></h3>
             <p class="authors"><span>Hojun Lee</span>, <span><strong>Suyoung Kim</strong></span>, <span>Junhoo Lee</span>, <span>Jaeyoung Yoo</span>, <span>Nojun Kwak</span></p>
             <div class="paper-links">
@@ -306,10 +356,16 @@
         </article>
 
         <article id="pink-elephant" class="paper" aria-labelledby="pink-elephant-title">
-          <div class="publication-meta">
-            <span class="venue" title="CVPR Workshops">CVPRW 2024</span>
-          </div>
+          <a class="paper-figure" href="fig-pink-elephant.webp" aria-label="Enlarge figure 1 from Do Not Think About Pink Elephant!"
+             data-figure="1" data-page="1" data-caption="A pink elephant and two cats appear in generated images even though the prompts explicitly ask the model to exclude them.">
+            <span class="art-area detail">
+              <img src="fig-pink-elephant.webp" alt="Generated examples containing the pink elephant and cats excluded by the prompts" width="1464" height="1350" fetchpriority="low" decoding="async">
+            </span>
+          </a>
           <div class="paper-content">
+            <div class="publication-meta">
+              <span class="venue" title="CVPR Workshops">CVPRW 2024</span>
+            </div>
             <h3 id="pink-elephant-title"><a href="https://openaccess.thecvf.com/content/CVPR2024W/ReGenAI/html/Hwang_Do_Not_Think_About_Pink_Elephant_CVPRW_2024_paper.html" target="_blank" rel="noopener">Do Not Think About Pink Elephant!</a></h3>
             <p class="authors"><span>Kyomin Hwang<sup>*</sup></span>, <span><strong>Suyoung Kim</strong><sup>*</sup></span>, <span>Junhoo Lee<sup>*</sup></span>, <span>Nojun Kwak</span></p>
             <div class="paper-links">
@@ -345,6 +401,29 @@
       <div class="dialog-foot">
         <span role="status" id="copy-result"></span>
         <button type="button" id="copy-bib"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX</button>
+      </div>
+    </dialog>
+
+    <dialog id="figure-viewer" class="figure-viewer" aria-labelledby="figure-title" aria-describedby="figure-caption">
+      <div class="dialog-head">
+        <span class="art-label" id="figure-label"></span>
+        <div class="figure-actions">
+          <span class="figure-position" id="figure-position"></span>
+          <button type="button" class="icon-button" id="previous-figure" aria-label="Previous figure"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
+          <button type="button" class="icon-button" id="next-figure" aria-label="Next figure"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+          <button type="button" class="icon-button" id="dismiss-figure" aria-label="Close figure" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+      </div>
+      <h2 id="figure-title" aria-live="polite"></h2>
+      <figure>
+        <div class="full-figure" id="full-figure" tabindex="0" role="group" aria-label="Paper figure">
+          <img id="large-figure" alt="">
+        </div>
+        <figcaption id="figure-caption"></figcaption>
+      </figure>
+      <div class="dialog-foot">
+        <a id="source-figure" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#file"/></svg><span>View in paper</span></a>
+        <button type="button" id="zoom-figure" aria-controls="full-figure" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg><span>Zoom in</span></button>
       </div>
     </dialog>
   </body>
